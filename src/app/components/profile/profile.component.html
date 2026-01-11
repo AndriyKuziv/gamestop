@@ -1,0 +1,49 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <div class="profile-card">
+      <img [src]="currentUser().avatar" [alt]="currentUser().username" class="avatar" />
+      <div class="profile-info">
+        <h1>{{ currentUser().username }}</h1>
+        <p class="email">{{ currentUser().email }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="orders-section">
+    <h2>Order History</h2>
+
+    @if (orders().length === 0) {
+      <div class="no-orders">
+        <p>No purchases made.</p>
+      </div>
+    } @else {
+      <div class="orders-list">
+        @for (order of orders(); track order.id) {
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <h3>Order #{{ order.id }}</h3>
+                <p class="order-date">{{ order.date | date: 'MMM d, yyyy' }}</p>
+              </div>
+              <div class="order-status" [class]="order.status">
+                {{ order.status | titlecase }}
+              </div>
+            </div>
+            <div class="order-items">
+              <p class="items-label">Quantity of games: {{ order.games.length }}</p>
+              @for (game of order.games; track game.id) {
+                <div class="order-item">
+                  <span>{{ game.title }}</span>
+                  <span>${{ game.price }}</span>
+                </div>
+              }
+            </div>
+            <div class="order-total">
+              Total: <strong>${{ order.totalPrice.toFixed(2) }}</strong>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

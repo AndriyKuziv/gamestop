@@ -1,0 +1,39 @@
+<div class="wishlist-container">
+  @if (wishlist().length === 0) {
+    <div class="empty-wishlist">
+      <h2>Your wishlist is empty</h2>
+      <a routerLink="/catalogue" class="browse-games">Browse Games</a>
+    </div>
+  } @else {
+    <div class="wishlist-content">
+      <h1>My Wishlist ({{ wishlist().length }} items)</h1>
+
+      <div class="wishlist-grid">
+        @for (game of wishlist(); track game.id) {
+          <div class="wishlist-card">
+            <div class="card-image">
+              <img [src]="game.image" [alt]="game.title" />
+            </div>
+            <div class="card-info">
+              <h3>{{ game.title }}</h3>
+              <p class="genre">{{ game.genre }}</p>
+              <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span>{{ game.rating }}</span>
+              </div>
+              <p class="description">{{ game.description }}</p>
+              <div class="card-footer">
+                <span class="price">${{ game.price }}</span>
+                <div class="actions">
+                  <button class="add-to-cart" (click)="addToCart(game.id)">Add to Cart</button>
+                  <button class="remove" (click)="removeFromWishlist(game.id)">Remove</button>
+                  <a [routerLink]="['/game', game.id]" class="view">View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

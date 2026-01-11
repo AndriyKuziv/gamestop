@@ -1,0 +1,365 @@
+.game-detail {
+  .detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+
+    .gallery {
+      .main-image {
+        width: 100%;
+        height: 400px;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .thumbnails {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+
+        img {
+          width: 100%;
+          height: 80px;
+          object-fit: cover;
+          border-radius: 4px;
+          cursor: pointer;
+          border: 2px solid transparent;
+          transition: all 0.3s ease;
+
+          &:hover {
+            border-color: var(--primary);
+          }
+
+          &.active {
+            border-color: var(--primary);
+          }
+        }
+      }
+    }
+
+    .info {
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--text);
+      }
+
+      .meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+
+        span {
+          padding: 0.5rem 1rem;
+          background: var(--background);
+          border-radius: 4px;
+          font-size: 0.9rem;
+          color: var(--text-light);
+        }
+
+        .genre {
+          background: var(--primary);
+          color: white;
+          font-weight: 600;
+        }
+      }
+
+      .rating {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+
+        .stars {
+          font-size: 1.3rem;
+          color: #fbbf24;
+        }
+
+        .rating-value {
+          font-weight: 600;
+          color: var(--text);
+        }
+      }
+
+      .description {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: var(--text-light);
+        margin-bottom: 2rem;
+      }
+
+      .purchase {
+        .price-section {
+          margin-bottom: 1.5rem;
+
+          .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+          }
+        }
+
+        .quantity {
+          margin-bottom: 1.5rem;
+
+          label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+          }
+
+          input {
+            width: 100px;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+          }
+        }
+
+        .actions {
+          display: flex;
+          gap: 1rem;
+
+          button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+          }
+
+          .add-to-cart-btn {
+            background: var(--primary);
+            color: white;
+
+            &:hover {
+              background: var(--primary-hover);
+              transform: translateY(-2px);
+            }
+          }
+
+          .wishlist-btn {
+            background: var(--border);
+            color: var(--text);
+
+            &:hover {
+              background: var(--accent);
+              color: white;
+            }
+
+            &.active {
+              background: var(--accent);
+              color: white;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .reviews-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+
+    h2 {
+      margin-bottom: 2rem;
+      color: var(--text);
+      font-size: 1.5rem;
+    }
+
+    .add-review-btn {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: var(--primary-hover);
+      }
+    }
+
+    .review-form {
+      background: var(--background);
+      padding: 1.5rem;
+      border-radius: 6px;
+      margin-bottom: 2rem;
+
+      .form-group {
+        margin-bottom: 1rem;
+
+        label {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: 600;
+          color: var(--text);
+        }
+
+        input,
+        select,
+        textarea {
+          width: 100%;
+          padding: 0.75rem;
+          border: 1px solid var(--border);
+          border-radius: 4px;
+          font-size: 0.95rem;
+          font-family: inherit;
+
+          &:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+          }
+        }
+
+        textarea {
+          resize: vertical;
+        }
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 1rem;
+
+        button {
+          flex: 1;
+          padding: 0.75rem;
+          border: none;
+          border-radius: 4px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+
+        .submit-btn {
+          background: var(--primary);
+          color: white;
+
+          &:hover {
+            background: var(--primary-hover);
+          }
+        }
+
+        .cancel-btn {
+          background: var(--border);
+          color: var(--text);
+
+          &:hover {
+            background: var(--text-light);
+            color: white;
+          }
+        }
+      }
+    }
+
+    .reviews-list {
+      .review {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .review-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 0.75rem;
+
+          h4 {
+            margin-bottom: 0.25rem;
+            color: var(--text);
+          }
+
+          .date {
+            color: var(--text-light);
+            font-size: 0.85rem;
+          }
+
+          .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: #dc2626;
+            }
+          }
+        }
+
+        .review-rating {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 0.75rem;
+          font-size: 0.9rem;
+
+          .stars {
+            color: #fbbf24;
+          }
+        }
+
+        .review-text {
+          color: var(--text-light);
+          line-height: 1.5;
+        }
+      }
+
+      .no-reviews {
+        text-align: center;
+        color: var(--text-light);
+        padding: 2rem;
+      }
+    }
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 1024px) {
+  .game-detail .detail-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-detail .detail-container .gallery .thumbnails {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .game-detail .reviews-section .review-form .form-actions {
+    flex-direction: column;
+  }
+}

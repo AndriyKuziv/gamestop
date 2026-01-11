@@ -1,0 +1,32 @@
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to GameStop</h1>
+    <a routerLink="/catalogue" class="cta-button">Start Shopping</a>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="section-header">
+    <h2>Featured Games</h2>
+    <a routerLink="/catalogue" class="view-all">View All →</a>
+  </div>
+  <div class="games-grid">
+    @for (game of featuredGames; track game.id) {
+      <div class="game-card">
+        <img [src]="game.image" [alt]="game.title" class="game-image" />
+        <div class="game-info">
+          <h3>{{ game.title }}</h3>
+          <p class="genre">{{ game.genre }}</p>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-value">{{ game.rating }}</span>
+          </div>
+          <div class="footer">
+            <span class="price">${{ game.price }}</span>
+            <a [routerLink]="['/game', game.id]" class="view-btn">View</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

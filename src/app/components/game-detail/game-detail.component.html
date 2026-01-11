@@ -1,0 +1,141 @@
+@if (game()) {
+  <div class="game-detail">
+    <div class="detail-container">
+      <div class="gallery">
+        <div class="main-image">
+          <img [src]="selectedImage()" [alt]="game()!.title" />
+        </div>
+        <div class="thumbnails">
+          @for (image of game()!.images; track image) {
+            <img
+              [src]="image"
+              [alt]="game()!.title"
+              [class.active]="selectedImage() === image"
+              (click)="selectImage(image)"
+            />
+          }
+        </div>
+      </div>
+
+      <div class="info">
+        <h1>{{ game()!.title }}</h1>
+
+        <div class="meta">
+          <span class="genre">{{ game()!.genre }}</span>
+          <span class="developer">by {{ game()!.developer }}</span>
+          <span class="release-date">Released: {{ game()!.releaseDate | date: 'MMM d, yyyy' }}</span>
+        </div>
+
+        <div class="rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-value">{{ averageRating() | number: '1.1-1' }} ({{ game()!.reviews.length || 0 }} reviews)</span>
+        </div>
+
+        <p class="description">{{ game()!.description }}</p>
+
+        <div class="purchase">
+          <div class="price-section">
+            <span class="price">${{ game()!.price }}</span>
+          </div>
+
+          <div class="quantity">
+            <label for="qty">Quantity:</label>
+            <input
+              id="qty"
+              type="number"
+              min="1"
+              max="10"
+              [(ngModel)]="quantity"
+            />
+          </div>
+
+          <div class="actions">
+            <button class="add-to-cart-btn" (click)="addToCart()">
+              Add to Cart
+            </button>
+            <button
+              class="wishlist-btn"
+              [class.active]="isInWishlist()"
+              (click)="toggleWishlist()"
+            >
+              Wishlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-section">
+      <h2>User Reviews</h2>
+
+      @if (!showReviewForm()) {
+        <button class="add-review-btn" (click)="showReviewForm.set(true)">
+          Write Review
+        </button>
+      } @else {
+        <div class="review-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              id="name"
+              type="text"
+              [(ngModel)]="reviewerName"
+              placeholder="Enter your name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Rating</label>
+            <select id="rating" [(ngModel)]="newReview().rating">
+              <option [value]="5">5 Stars - Excellent</option>
+              <option [value]="4">4 Stars - Good</option>
+              <option [value]="3">3 Stars - Average</option>
+              <option [value]="2">2 Stars - Poor</option>
+              <option [value]="1">1 Star - Terrible</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="review">Review Text</label>
+            <textarea
+              id="review"
+              [(ngModel)]="newReview().text"
+              placeholder="Write your review here..."
+              rows="4"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="submit-btn" (click)="submitReview()">Submit Review</button>
+            <button class="cancel-btn" (click)="showReviewForm.set(false)">Cancel</button>
+          </div>
+        </div>
+      }
+
+      <div class="reviews-list">
+        @if (game()!.reviews && game()!.reviews.length > 0) {
+          @for (review of game()!.reviews; track review.id) {
+            <div class="review">
+              <div class="review-header">
+                <div>
+                  <h4>{{ review.userName }}</h4>
+                  <span class="date">{{ review.date | date: 'MMM d, yyyy' }}</span>
+                </div>
+                <button class="delete-btn" (click)="deleteReview(review.id)">Delete</button>
+              </div>
+              <div class="review-rating">
+                <span class="stars">★★★★★</span>
+                <span>{{ review.rating }}/5</span>
+              </div>
+              <p class="review-text">{{ review.text }}</p>
+            </div>
+          }
+        } @else {
+          <p class="no-reviews">No reviews here</p>
+        }
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="loading">Loading...</div>
+}

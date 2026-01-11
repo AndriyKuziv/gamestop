@@ -1,0 +1,57 @@
+<div class="cart-container">
+  @if (cartItems().length === 0) {
+    <div class="empty-cart">
+      <h2>Cart is empty</h2>
+      <a routerLink="/catalogue" class="continue-shopping">Continue Shopping</a>
+    </div>
+  } @else {
+    <div class="cart-content">
+      <h1>Shopping Cart</h1>
+
+      <div class="cart-items">
+        @for (item of cartItems(); track item.game.id) {
+          <div class="cart-item">
+            <img [src]="item.game.image" [alt]="item.game.title" />
+            <div class="item-info">
+              <h3>{{ item.game.title }}</h3>
+              <p class="genre">{{ item.game.genre }}</p>
+              <p class="developer">by {{ item.game.developer }}</p>
+            </div>
+            <div class="quantity-control">
+              <label for="qty-{{ item.game.id }}">Quantity:</label>
+              <input
+                [id]="'qty-' + item.game.id"
+                type="number"
+                min="1"
+                max="10"
+                [ngModel]="item.quantity"
+                (change)="updateQuantity(item.game.id, $any($event.target).value)"
+              />
+            </div>
+            <div class="price-section">
+              <p class="unit-price">${{ item.game.price }}</p>
+              <p class="total-price">${{ (item.game.price * item.quantity).toFixed(2) }}</p>
+            </div>
+            <button class="remove-btn" (click)="removeFromCart(item.game.id)">×</button>
+          </div>
+        }
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-box">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Items:</span>
+            <span>{{ cartItems().length }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Total:</span>
+            <span class="total-amount">${{ cartTotal().toFixed(2) }}</span>
+          </div>
+          <button class="checkout-btn" (click)="checkout()">Proceed to Checkout</button>
+          <a routerLink="/catalogue" class="continue-btn">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>
