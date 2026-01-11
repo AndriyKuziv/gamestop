@@ -16,6 +16,7 @@ import { Game } from '../../models/game.model';
 export class CatalogueComponent {
   allGames: Game[] = [];
   filteredGames = signal<Game[]>([]);
+  isLoading = signal(true);
 
   searchQuery = signal('');
   selectedGenre = signal('All');
@@ -36,6 +37,10 @@ export class CatalogueComponent {
     this.genres = ['All', ...new Set(this.allGames.map(g => g.genre))];
     this.developers = ['All', ...new Set(this.allGames.map(g => g.developer))];
     this.applyFilters();
+    
+    setTimeout(() => {
+      this.isLoading.set(false);
+    }, 2000);
   }
 
   applyFilters(): void {
@@ -60,7 +65,11 @@ export class CatalogueComponent {
       });
     }
 
-    this.filteredGames.set(filtered);
+    this.isLoading.set(true);
+    setTimeout(() => {
+      this.filteredGames.set(filtered);
+      this.isLoading.set(false);
+    }, 1000);
   }
 
   onSearch(): void {
