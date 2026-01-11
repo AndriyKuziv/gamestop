@@ -1,13 +1,16 @@
+@import '../../../_variables.scss';
+@import '../../../_mixins.scss';
+
 .catalogue-container {
   display: grid;
   grid-template-columns: 250px 1fr;
   gap: 2rem;
 
   .filters-sidebar {
-    background: white;
+    background: var(--white);
     padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     height: fit-content;
     position: sticky;
     top: 100px;
@@ -24,7 +27,7 @@
       label {
         display: block;
         margin-bottom: 0.5rem;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
         color: var(--text);
         font-size: 0.9rem;
       }
@@ -32,18 +35,7 @@
       input[type='text'],
       input[type='number'],
       select {
-        width: 100%;
-        padding: 0.75rem;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
-
-        &:focus {
-          outline: none;
-          border-color: var(--primary);
-          box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
-        }
+        @include form-input;
       }
 
       .price-inputs {
@@ -64,10 +56,10 @@
         margin-top: 0.5rem;
         padding: 0.5rem;
         background: var(--background);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         font-size: 0.9rem;
         color: var(--primary);
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
       }
     }
   }
@@ -89,62 +81,22 @@
     }
 
     .no-results {
-      background: white;
+      background: var(--white);
       padding: 3rem;
       text-align: center;
-      border-radius: 8px;
+      border-radius: var(--radius-lg);
       color: var(--text-light);
     }
 
     .loading-container {
-      background: white;
-      padding: 3rem;
-      text-align: center;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      color: var(--text-light);
-
-      .spinner {
-        width: 50px;
-        height: 50px;
-        border: 4px solid var(--border);
-        border-top-color: var(--primary);
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
-
-      p {
-        margin: 0;
-        font-size: 1rem;
-        color: var(--text);
-      }
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+      @include loading-spinner;
     }
 
     .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
+      @include responsive-grid(280px);
 
       .game-card {
-        background: white;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease;
-
-        &:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-        }
+        @include card-base;
 
         .card-image {
           position: relative;
@@ -155,11 +107,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.3s ease;
-          }
-
-          &:hover img {
-            transform: scale(1.05);
+            @include image-hover-zoom;
           }
 
           .wishlist-btn {
@@ -173,19 +121,17 @@
             border-radius: 50%;
             cursor: pointer;
             font-size: 1.5rem;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            transition: all var(--transition-base);
+            @include flex-center;
 
             &:hover {
-              background: white;
+              background: var(--white);
               transform: scale(1.1);
             }
 
             &.active {
               color: var(--accent);
-              font-weight: bold;
+              font-weight: var(--font-weight-bold);
             }
           }
         }
@@ -213,7 +159,7 @@
             font-size: 0.9rem;
 
             .stars {
-              color: #fbbf24;
+              color: var(--warning);
             }
           }
 
@@ -222,11 +168,7 @@
             font-size: 0.85rem;
             margin-bottom: 1rem;
             line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            @include truncate-lines(2);
           }
 
           .card-footer {
@@ -237,7 +179,7 @@
 
             .price {
               font-size: 1.5rem;
-              font-weight: 800;
+              font-weight: var(--font-weight-bold);
               color: var(--primary);
             }
 
@@ -249,24 +191,14 @@
 
               button,
               a {
-                padding: 0.5rem 1rem;
-                border-radius: 6px;
-                border: none;
-                cursor: pointer;
-                text-decoration: none;
-                font-weight: 600;
-                font-size: 0.85rem;
-                transition: all 0.3s ease;
+                @include btn-primary;
                 flex: 1;
                 min-width: 80px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
               }
 
               .add-to-cart {
                 background: var(--primary);
-                color: white;
+                color: var(--white);
 
                 &:hover {
                   background: var(--primary-hover);
@@ -279,7 +211,7 @@
 
                 &:hover {
                   background: var(--primary);
-                  color: white;
+                  color: var(--white);
                 }
               }
             }
@@ -290,13 +222,13 @@
   }
 }
 
-@media (max-width: 1024px) {
+@include lg-only {
   .catalogue-container {
     grid-template-columns: 200px 1fr;
   }
 }
 
-@media (max-width: 768px) {
+@include md-only {
   .catalogue-container {
     grid-template-columns: 1fr;
 
@@ -340,7 +272,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@include sm-only {
   .catalogue-container {
     gap: 1rem;
 

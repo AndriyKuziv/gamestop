@@ -1,15 +1,18 @@
+@import '../../../_variables.scss';
+@import '../../../_mixins.scss';
+
 .profile-container {
   .profile-header {
     margin-bottom: 3rem;
 
     .profile-card {
-      background: white;
+      background: var(--white);
       padding: 2rem;
-      border-radius: 8px;
+      border-radius: var(--radius-lg);
       display: flex;
       gap: 2rem;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      box-shadow: var(--shadow-md);
 
       .avatar {
         width: 120px;
@@ -41,19 +44,17 @@
   }
 
   .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
+    @include responsive-grid(200px);
     margin-bottom: 3rem;
 
     .stat-card {
-      background: white;
+      background: var(--white);
       padding: 2rem;
-      border-radius: 8px;
+      border-radius: var(--radius-lg);
       display: flex;
       align-items: center;
       gap: 1.5rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      box-shadow: var(--shadow-sm);
 
       .stat-icon {
         font-size: 2.5rem;
@@ -68,7 +69,7 @@
 
         .value {
           font-size: 2rem;
-          font-weight: 800;
+          font-weight: var(--font-weight-bold);
           color: var(--primary);
           margin: 0;
         }
@@ -77,9 +78,9 @@
   }
 
   .orders-section {
-    background: white;
+    background: var(--white);
     padding: 2rem;
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
 
     h2 {
       margin-bottom: 2rem;
@@ -99,103 +100,125 @@
       gap: 1.5rem;
 
       .order-card {
+        background: var(--white);
         border: 1px solid var(--border);
-        border-radius: 8px;
         padding: 1.5rem;
-        transition: all 0.3s ease;
+        border-radius: var(--radius-md);
+        transition: all var(--transition-base);
 
         &:hover {
           border-color: var(--primary);
-          box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1);
+          box-shadow: var(--shadow-md);
         }
 
         .order-header {
           display: flex;
           justify-content: space-between;
-          align-items: flex-start;
+          align-items: center;
           margin-bottom: 1rem;
 
           h3 {
-            margin-bottom: 0.25rem;
+            font-weight: var(--font-weight-semibold);
             color: var(--text);
+            margin: 0 0 0.25rem 0;
           }
 
           .order-date {
             color: var(--text-light);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             margin: 0;
           }
 
           .order-status {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
             padding: 0.5rem 1rem;
-            border-radius: 20px;
+            border-radius: var(--radius-sm);
             font-size: 0.85rem;
-            font-weight: 600;
-
-            &.completed {
-              background: #dcfce7;
-              color: #166534;
-            }
-
-            &.pending {
-              background: #fef3c7;
-              color: #92400e;
-            }
-
-            &.canceled {
-              background: #fee2e2;
-              color: #991b1b;
-            }
+            font-weight: var(--font-weight-semibold);
           }
         }
 
         .order-items {
           margin-bottom: 1rem;
-          padding-bottom: 1rem;
-          border-bottom: 1px solid var(--border);
 
           .items-label {
             color: var(--text-light);
             font-size: 0.9rem;
-            margin-bottom: 0.5rem;
+            margin: 0 0 0.5rem 0;
           }
 
           .order-item {
             display: flex;
             justify-content: space-between;
-            color: var(--text);
+            align-items: center;
+            background: var(--background);
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
             font-size: 0.9rem;
-            padding: 0.5rem 0;
+            color: var(--text);
+            margin-bottom: 0.5rem;
 
-            span:last-child {
-              font-weight: 600;
-              color: var(--primary);
+            span {
+              &:last-child {
+                color: var(--primary);
+                font-weight: var(--font-weight-semibold);
+              }
             }
           }
         }
 
         .order-total {
-          text-align: right;
-          color: var(--text);
-          font-weight: 600;
-
-          strong {
-            color: var(--primary);
-            font-size: 1.1rem;
-          }
+          font-weight: var(--font-weight-bold);
+          color: var(--primary);
+          font-size: 1.1rem;
+          margin: 0;
         }
       }
     }
   }
 }
 
-@media (max-width: 768px) {
-  .profile-container .profile-header .profile-card {
-    flex-direction: column;
-    text-align: center;
-  }
+@include md-only {
+  .profile-container {
+    .profile-header .profile-card {
+      flex-direction: column;
+      text-align: center;
+    }
 
-  .profile-container .stats-grid {
-    grid-template-columns: 1fr;
+    .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+  }
+}
+
+@include sm-only {
+  .profile-container {
+    .profile-header .profile-card {
+      padding: 1.5rem;
+
+      .avatar {
+        width: 80px;
+        height: 80px;
+      }
+
+      .profile-info h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .orders-section .orders-list .order-card {
+      padding: 1rem;
+
+      .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
   }
 }

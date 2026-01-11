@@ -1,3 +1,6 @@
+@import '../_variables.scss';
+@import '../_mixins.scss';
+
 :host {
   --primary: #7c3aed;
   --primary-hover: #6d28d9;
@@ -19,19 +22,19 @@ html,
 body {
   width: 100%;
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-family);
   background: var(--background);
   color: var(--text);
 }
 
 .navbar {
-  background: white;
+  background: var(--white);
   border-bottom: 1px solid var(--border);
   padding: 1rem 0;
   position: sticky;
   top: 0;
-  z-index: 100;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  z-index: var(--z-sticky-nav);
+  box-shadow: var(--shadow-sm);
 
   .navbar-container {
     max-width: 1200px;
@@ -44,7 +47,7 @@ body {
 
   .logo {
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: var(--font-weight-bold);
     color: var(--primary);
 
     a {
@@ -53,6 +56,7 @@ body {
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      transition: color var(--transition-base);
 
       &:hover {
         color: var(--primary-hover);
@@ -68,12 +72,12 @@ body {
     a {
       text-decoration: none;
       color: var(--text);
-      font-weight: 500;
+      font-weight: var(--font-weight-semibold);
       position: relative;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      transition: color 0.3s ease;
+      transition: color var(--transition-base);
 
       &:hover {
         color: var(--primary);
@@ -94,16 +98,7 @@ body {
       }
 
       .badge {
-        background: var(--accent);
-        color: white;
-        border-radius: 50%;
-        width: 22px;
-        height: 22px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.75rem;
-        font-weight: bold;
+        @include badge;
       }
     }
   }
@@ -118,7 +113,7 @@ body {
 
 .footer {
   background: var(--secondary);
-  color: white;
+  color: var(--white);
   text-align: center;
   padding: 2rem;
   margin-top: 2rem;
@@ -129,7 +124,7 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@include md-only {
   .navbar {
     .navbar-container {
       flex-direction: column;

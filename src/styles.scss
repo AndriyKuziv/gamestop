@@ -1,15 +1,7 @@
-/* Global Styles */
-:root {
-  --primary: #7c3aed;
-  --primary-hover: #6d28d9;
-  --secondary: #0f172a;
-  --accent: #ec4899;
-  --background: #f8fafc;
-  --border: #e2e8f0;
-  --text: #1e293b;
-  --text-light: #64748b;
-}
+@import '_variables.scss';
+@import '_mixins.scss';
 
+/* Global Styles */
 * {
   margin: 0;
   padding: 0;
@@ -20,8 +12,7 @@ html,
 body {
   width: 100%;
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+  font-family: var(--font-family);
   background: var(--background);
   color: var(--text);
 }
@@ -57,27 +48,6 @@ input[type='number'] {
 
   &:hover {
     background: var(--text-light);
-  }
-}
-
-/* Animations */
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
 

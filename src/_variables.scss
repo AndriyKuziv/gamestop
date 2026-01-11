@@ -1,0 +1,77 @@
+/* CSS Variables */
+:root {
+  /* Colors */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --secondary: #0f172a;
+  --accent: #ec4899;
+  --background: #f8fafc;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --success: #10b981;
+  --error: #ef4444;
+  --error-hover: #dc2626;
+  --warning: #fbbf24;
+  --white: #ffffff;
+
+  /* Z-Index Scale */
+  --z-sticky-nav: 100;
+  --z-modal: 1000;
+  --z-tooltip: 1001;
+
+  /* Spacing Scale */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Breakpoints (used in mixins) */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+}
+
+/* Breakpoint Variables for Mixins */
+$breakpoint-sm: 480px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+
+/* Color Variables for Mixins */
+$primary: var(--primary);
+$primary-hover: var(--primary-hover);
+$secondary: var(--secondary);
+$accent: var(--accent);
+$background: var(--background);
+$border: var(--border);
+$text: var(--text);
+$text-light: var(--text-light);
+$error: var(--error);
+$error-hover: var(--error-hover);
+$warning: var(--warning);
+$white: var(--white);

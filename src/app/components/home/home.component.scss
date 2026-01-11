@@ -1,9 +1,12 @@
+@import '../../../_variables.scss';
+@import '../../../_mixins.scss';
+
 .hero {
   background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-  color: white;
+  color: var(--white);
   padding: 6rem 2rem;
   text-align: center;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   margin-bottom: 3rem;
 
   .hero-content {
@@ -12,7 +15,7 @@
 
     h1 {
       font-size: 3rem;
-      font-weight: 800;
+      font-weight: var(--font-weight-bold);
       margin-bottom: 1rem;
     }
 
@@ -24,17 +27,21 @@
 
     .cta-button {
       display: inline-block;
-      background: white;
+      background: var(--white);
       color: var(--primary);
       padding: 1rem 2rem;
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
+      font-weight: var(--font-weight-semibold);
+      font-size: 1rem;
+      transition: all var(--transition-base);
+      cursor: pointer;
+      border: none;
 
       &:hover {
+        background: var(--white);
         transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        box-shadow: var(--shadow-xl);
       }
     }
   }
@@ -44,44 +51,14 @@
   margin-bottom: 3rem;
 
   .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-
-    h2 {
-      font-size: 2rem;
-      color: var(--text);
-    }
-
-    .view-all {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-
-      &:hover {
-        gap: 0.5rem;
-      }
-    }
+    @include section-header;
   }
 
   .games-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
+    @include responsive-grid(250px);
 
     .game-card {
-      background: white;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s ease;
-
-      &:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-      }
+      @include card-base;
 
       .game-image {
         width: 100%;
@@ -90,36 +67,7 @@
       }
 
       .game-info {
-        padding: 1.5rem;
-
-        h3 {
-          margin-bottom: 0.5rem;
-          color: var(--text);
-          font-size: 1.1rem;
-        }
-
-        .genre {
-          color: var(--text-light);
-          font-size: 0.9rem;
-          margin-bottom: 0.75rem;
-        }
-
-        .rating {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          margin-bottom: 1rem;
-
-          .stars {
-            color: #fbbf24;
-            font-size: 0.9rem;
-          }
-
-          .rating-value {
-            color: var(--text-light);
-            font-weight: 600;
-          }
-        }
+        @include game-card-info;
 
         .footer {
           display: flex;
@@ -128,22 +76,12 @@
 
           .price {
             font-size: 1.5rem;
-            font-weight: 800;
+            font-weight: var(--font-weight-bold);
             color: var(--primary);
           }
 
           .view-btn {
-            background: var(--primary);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-
-            &:hover {
-              background: var(--primary-hover);
-            }
+            @include btn-primary;
           }
         }
       }
@@ -162,16 +100,14 @@
   }
 
   .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
+    @include responsive-grid(200px);
 
     .feature-item {
       text-align: center;
       padding: 2rem;
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
 
       .feature-icon {
         font-size: 3rem;
@@ -191,7 +127,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@include md-only {
   .hero {
     padding: 4rem 1rem;
 
@@ -200,8 +136,29 @@
     }
   }
 
-  .featured .games-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
+  .featured {
+    .games-grid {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+  }
+
+  .features .features-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+@include sm-only {
+  .hero {
+    padding: 3rem 1rem;
+
+    .hero-content {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
   }
 }
